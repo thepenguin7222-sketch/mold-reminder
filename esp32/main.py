@@ -122,6 +122,8 @@ def get_rate():
 
 def get_minutes_left(humidity):
     """（門檻 − 目前濕度）÷ 上升速度；沒有在上升就回傳 None。"""
+    if len(history) >= 3 and history[-1][1] < history[-3][1]:
+        return None                     # 最近已經在下降，不用舊的上升資料預估
     rate = get_rate()
     if humidity >= humid_limit or rate is None or rate < min_rate:
         return None
