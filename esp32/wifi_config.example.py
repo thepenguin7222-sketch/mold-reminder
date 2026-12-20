@@ -3,7 +3,7 @@
 WIFI_SSID = "你的WiFi名稱"          # 只支援 2.4GHz
 WIFI_PASSWORD = "你的WiFi密碼"
 
-BROKER_ADDR = "broker 位址"
+BROKER_ADDR = "broker.hivemq.com"
 BROKER_PORT = 1883
 MQTT_USER = ""                      # 不用帳密就留空
 MQTT_PASSWORD = ""

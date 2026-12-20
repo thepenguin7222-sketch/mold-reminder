@@ -64,7 +64,7 @@ cp src/broker_config.example.json src/broker_config.json
 uv run src/main.py
 ```
 
-先打開 `src/broker_config.json` 填入 Broker 位址和帳密，再執行最後一行。沒有硬體或 Broker 時，選單 4 的試算仍可使用。
+設定檔預設使用公開的 `broker.hivemq.com`，不需要帳密；要換成其他 Broker，修改 `src/broker_config.json` 再執行最後一行。沒有硬體或 Broker 時，選單 4 的試算仍可使用。
 
 執行測試：
 
@@ -76,7 +76,7 @@ uv run tests/test_functions.py
 
 1. 在 Thonny 的 Tools → Manage packages 安裝 `umqtt.simple`。
 2. 執行 `esp32/test_parts.py`，確認燈、蜂鳴器和感測器正常。
-3. 把 `esp32/wifi_config.example.py` 複製成 `wifi_config.py`，填入 Wi-Fi 和 Broker。
+3. 把 `esp32/wifi_config.example.py` 複製成 `wifi_config.py`，填入 Wi-Fi 名稱和密碼，Broker 預設為 `broker.hivemq.com`。
 4. 把 `wifi_config.py` 和 `esp32/main.py` 存到 ESP32，重新啟動。
 
 `main.py` 的 `DEMO = True` 是展示模式，潮濕 10 秒就提醒；平常使用改成 `False`，潮濕 30 分鐘才提醒。
@@ -85,8 +85,16 @@ uv run tests/test_functions.py
 
 1. 在「節點管理」安裝 `node-red-dashboard`。
 2. 匯入 `node-red/flow.json`。
-3. 打開 MQTT 節點，填入 Broker 位址和帳密，按 Deploy。
+3. 按 Deploy。Broker 已設為 `broker.hivemq.com`，要和 ESP32 使用同一個。
 4. 開啟 `http://localhost:1880/ui`。
+
+### 執行畫面
+
+![實機照片](docs/board.jpg)
+
+![Node-RED 流程](docs/flow.jpg)
+
+![儀表板](docs/dashboard.jpg)
 
 ## 6. 檔案說明
 
@@ -106,6 +114,7 @@ uv run tests/test_functions.py
 - DHT11 的濕度誤差約 ±5%，適合看趨勢，不適合精密量測。未來可換 DHT22。
 - 只能提醒，不能自動開除濕機。未來可加繼電器或智慧插座。
 - 只量一個位置，衣櫃裡可能更潮濕。未來可增加節點，用萬用字元 `+` 同時監看。
+- 目前使用公開 Broker，任何人都能看到訊息或送出指令，所以不傳個人資料。未來可改用有帳密和 TLS 加密的 Broker。
 
 ## 8. 參考資料與 AI 使用聲明
 
