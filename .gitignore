@@ -1,0 +1,13 @@
+# 帳號密碼
+esp32/wifi_config.py
+src/broker_config.json
+
+# Python
+.venv/
+__pycache__/
+
+# 影片太大，只放在繳交的壓縮檔
+video/*.mp4
+
+# 系統檔
+.DS_Store
