@@ -1,0 +1,6 @@
+[project]
+name = "mold-reminder"
+version = "0.1.0"
+description = "租屋處防霉提醒器：電腦端程式"
+requires-python = ">=3.10"
+dependencies = ["paho-mqtt>=2.1"]

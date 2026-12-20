@@ -1,0 +1,17 @@
+{
+  "2026-12-20": {
+    "humidity": {
+      "count": 20,
+      "average": 65.0,
+      "max": 73.0,
+      "min": 47.0
+    },
+    "temperature": {
+      "count": 20,
+      "average": 23.0,
+      "max": 23.0,
+      "min": 23.0
+    },
+    "humid_percent": 40.0
+  }
+}
